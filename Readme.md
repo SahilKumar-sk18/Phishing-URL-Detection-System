@@ -97,7 +97,7 @@ Phishing-URL-Detection/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/SahilKumar-sk18/Phishing-URL-Detection-System
 ```
 
 ### 2. Navigate to the project directory
@@ -173,9 +173,9 @@ This project is developed for educational and cybersecurity research purposes. M
 
 B.Tech – Cyber Security
 
-GitHub: Add your GitHub profile link here.
+GitHub: https://github.com/SahilKumar-sk18
 
-LinkedIn: https://linkedin.com/in/sahil-kumar-039b2a389
+LinkedIn: https://www.linkedin.com/in/sahil-kumar-b165b2448/
 
 ---
 
