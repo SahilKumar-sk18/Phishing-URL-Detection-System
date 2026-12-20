@@ -180,3 +180,14 @@ LinkedIn: https://www.linkedin.com/in/sahil-kumar-b165b2448/
 ---
 
 ⭐ If you find this project useful, consider giving the repository a star!
+
+## Project Screenshots
+
+### 1. Application Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### 2. Legitimate URL Detection
+![Legitimate URL Result](screenshots/legitimate-result.png)
+
+### 3. Phishing URL Detection
+![Phishing URL Result](screenshots/phishing-result.png)
