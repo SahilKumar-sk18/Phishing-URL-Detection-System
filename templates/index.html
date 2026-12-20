@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing URL Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Dashboard Statistics -->
+        <div class="stats-container">
+
+            <div class="stat-card total-card">
+                <h3>Total Scans</h3>
+                <h2>{{ statistics.total_scans }}</h2>
+            </div>
+
+            <div class="stat-card phishing-card">
+                <h3>Phishing Detected</h3>
+                <h2>{{ statistics.phishing_scans }}</h2>
+            </div>
+
+            <div class="stat-card legitimate-card">
+                <h3>Legitimate URLs</h3>
+                <h2>{{ statistics.legitimate_scans }}</h2>
+            </div>
+
+        </div>
+
+
+        <h1>PHISHING URL DETECTOR</h1>
+        <p>AI-Powered Website Security Scanner</p>
+
+        <form method="POST" action="/" onsubmit="startScanning()">
+            <input type="text" name="url" placeholder="Enter website URL..." required>
+
+            <button type="submit" id="scanButton">
+                <span id="buttonText">Scan URL</span>
+            </button>
+        </form>
+
+        <div id="scanningMessage" class="scanning-message">
+            <div class="loader"></div>
+            <p>Analyzing URL security... Please wait.</p>
+        </div>
+
+        <script>
+            function startScanning() {
+                document.getElementById("scanButton").disabled = true;
+                document.getElementById("buttonText").innerText = "Scanning...";
+                document.getElementById("scanningMessage").style.display = "block";
+            }
+
+            document.querySelectorAll("[data-progress]").forEach(function (progressBar) {
+                const value = Number(progressBar.dataset.progress);
+                progressBar.style.width = (Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : 0) + "%";
+            });
+        </script>
+
+        {% if result %}
+        {% if result.error %}
+        <div class="result error">
+            {{ result.error }}
+        </div>
+        {% else %}
+        <div class="result">
+            <h2>Analysis Result</h2>
+            <p><strong>URL:</strong> {{ result.url }}</p>
+            <h3 class="{{ 'phishing' if result.result == 'PHISHING' else 'legitimate' }}">
+                {{ result.result }}
+            </h3>
+
+            <div class="probability-section">
+
+                <div class="probability-label">
+                    <span>Legitimate Probability</span>
+                    <strong>{{ result.legitimate_probability }}%</strong>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress legitimate-progress" data-progress="{{ result.legitimate_probability }}">
+                    </div>
+                </div>
+
+                <div class="probability-label">
+                    <span>Phishing Probability</span>
+                    <strong>{{ result.phishing_probability }}%</strong>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress phishing-progress" data-progress="{{ result.phishing_probability }}">
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        {% endif %}
+        {% endif %}
+
+
+        <!-- Scan History Section -->
+        <div class="history-section">
+
+            <h2>Recent Scan History</h2>
+            <form action="/clear-history" method="POST"
+                onsubmit="return confirm('Are you sure you want to clear all scan history?')">
+
+                <button type="submit" class="clear-btn">
+                    Clear History
+                </button>
+
+            </form>
+
+
+            {% if history %}
+
+            <div class="history-table">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>URL</th>
+                            <th>Result</th>
+                            <th>Phishing %</th>
+                            <th>Date & Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for scan in history %}
+                        <tr>
+                            <td>{{ scan["url"] }}</td>
+
+                            <td class="{{ 'phishing' if scan['result'] == 'PHISHING' else 'legitimate' }}">
+                                {{ scan["result"] }}
+                            </td>
+
+                            <td>{{ scan["phishing_probability"] }}%</td>
+
+                            <td>{{ scan["scan_time"] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <p>No scan history available yet.</p>
+
+            {% endif %}
+
+        </div>
+
+
+    </div>
+
+</body>
+
+</html>

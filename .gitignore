@@ -1,0 +1,23 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+
+# Local database
+scan_history.db
+
+# IDE files
+.vscode/
+
+# Temporary files
+*.log
+.DS_Store
+# Dataset files (keep large CSV files out of GitHub)
+dataset/*.csv
